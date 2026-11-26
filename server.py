@@ -102,7 +102,23 @@ class DemoHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/v1/summarize":
-            self.send_report(cleaned_messages)
+            from subprocess import TimeoutExpired
+            from gemini_report import analyze_demo_messages
+
+            if len(cleaned_messages) < 5:
+                self.respond_json(200, {
+                    "status": "insufficient_responses",
+                    "remaining": 5 - len(cleaned_messages),
+                })
+                return
+
+            try:
+                report = analyze_demo_messages(cleaned_messages)
+            except (RuntimeError, OSError, TimeoutExpired):
+                self.respond_json(503, {"error": "analysis_unavailable"})
+                return
+
+            self.respond_json(200, report, "gemini")
             return
 
         try:
