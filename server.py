@@ -83,7 +83,8 @@ class DemoHandler(BaseHTTPRequestHandler):
 
         try:
             size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 16384:
+            limit = 262144 if path == "/api/v1/summarize" else 16384
+            if not 0 < size <= limit:
                 raise ValueError("Invalid request size")
             payload = json.loads(self.rfile.read(size).decode("utf-8"))
             if not isinstance(payload, dict):

@@ -6,12 +6,11 @@
 <title>لوحة المدير – صدى</title>
 <!-- Tailwind CSS CDN with plugins -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Typography styles defining FreeSerif and Amiri hierarchy -->
+<!-- Typography -->
 <style data-purpose="typography">
-    @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
     body {
-      font-family: 'FreeSerif', 'Amiri', serif;
+      font-family: Tahoma, Arial, sans-serif;
       text-align: right;
     }
 
@@ -41,6 +40,14 @@
   </style>
 <style>
     [hidden] { display: none !important; }
+    .main-heading { font-size: clamp(1.375rem, 5.5vw, 2rem); }
+    .card-title { font-size: clamp(1.125rem, 4.5vw, 1.375rem); }
+    #report-summary, [data-action-text], [data-theme] { overflow-wrap: anywhere; }
+    @media (max-width: 639px) {
+      #report-summary, #summary-source { padding-inline: 0; }
+      [data-action-row], [data-topic] { flex-wrap: wrap; gap: 0.75rem; }
+      [data-action-text], [data-theme] { min-width: 0; }
+    }
     [data-risk="medium"] { background: #fffbeb; border-color: #fde68a; }
     [data-risk="medium"] span, [data-risk="medium"] svg { color: #92400e; }
     [data-risk="low"] { background: #ecfdf5; border-color: #a7f3d0; }

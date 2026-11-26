@@ -2,10 +2,8 @@
 
 <html dir="rtl" lang="ar"><head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>صفحة الهبوط – صدى</title>
-<!-- FreeSerif Font CDN -->
-<link href="https://fonts.cdnfonts.com/css/freeserif" rel="stylesheet"/>
 <!-- Tailwind CSS CDN with forms and container queries -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <!-- Tailwind Configuration -->
@@ -14,7 +12,7 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['FreeSerif', 'serif'],
+            serif: ['Tahoma', 'Arial', 'sans-serif'],
           },
           colors: {
             sada: {
@@ -34,10 +32,9 @@
   </script>
 <!-- Custom Typography & Specific Layout Styles -->
 <style data-purpose="typography">
-    @import url('https://fonts.cdnfonts.com/css/freeserif');
 
     body {
-      font-family: 'FreeSerif', serif;
+      font-family: Tahoma, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -59,8 +56,95 @@
       height: 48px;
     }
   </style>
+<style>
+  #about .sada-process { min-width: 0; }
+  #about .sada-process > div { min-width: 0; }
+  #about .sada-process p { font-size: 0.9375rem; color: #475569; }
+  @media (max-width: 639px) {
+    #about .sada-process { flex-direction: column; gap: 0.75rem; padding-inline: 0; }
+    #about .sada-process > div[aria-hidden] { margin: 0; transform: rotate(-90deg); }
+    header nav { flex-wrap: wrap; gap: 0.75rem; }
+  }
+</style>
+<style data-purpose="welcome-screen">
+  #sada-welcome[hidden] { display: none; }
+  #sada-welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 25% 75%, #164354 0%, transparent 48%),
+      radial-gradient(ellipse at 80% 20%, #4b1d8a 0%, transparent 54%),
+      #200742;
+    color: #fff;
+    text-align: center;
+    animation: sada-welcome-reveal 1000ms ease both;
+  }
+  .sada-welcome-brand { padding: 1.5rem; }
+  .sada-welcome-mark {
+    display: flex;
+    direction: ltr;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 3.25rem;
+    margin-bottom: 0.6rem;
+  }
+  .sada-welcome-mark i {
+    width: 0.37rem;
+    height: var(--bar-height);
+    background: linear-gradient(#9af8eb, #00cbb6);
+    border-radius: 1rem;
+    animation: sada-welcome-note 600ms ease-in-out var(--bar-delay) both;
+  }
+  .sada-welcome-name { font-size: clamp(2.5rem, 12vw, 4rem); font-weight: 700; line-height: 1.15; }
+  .sada-welcome-tagline { margin: 0.7rem 0 0; font-size: 1rem; line-height: 1.7; color: #e9e3ff; }
+  @keyframes sada-welcome-note {
+    0%, 100% { transform: scaleY(0.75); }
+    55% { transform: scaleY(1.15); }
+  }
+  @keyframes sada-welcome-reveal {
+    0%, 75% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sada-welcome { display: none; }
+  }
+</style>
 </head>
 <body id="home" class="bg-[#f6f8fc] text-slate-800 antialiased min-h-screen flex justify-center selection:bg-teal-400 selection:text-white font-normal">
+<div id="sada-welcome" aria-hidden="true" hidden>
+  <div class="sada-welcome-brand">
+    <div class="sada-welcome-mark">
+      <i style="--bar-height: 1rem; --bar-delay: 0ms"></i>
+      <i style="--bar-height: 1.7rem; --bar-delay: 45ms"></i>
+      <i style="--bar-height: 2.6rem; --bar-delay: 90ms"></i>
+      <i style="--bar-height: 1.85rem; --bar-delay: 135ms"></i>
+      <i style="--bar-height: 1.2rem; --bar-delay: 180ms"></i>
+    </div>
+    <div class="sada-welcome-name">صدى</div>
+    <p class="sada-welcome-tagline">صوتك بيوصل، بدون اسم</p>
+  </div>
+</div>
+<script>
+  (() => {
+    if (location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      if (sessionStorage.getItem('sada-welcome-seen')) return;
+      sessionStorage.setItem('sada-welcome-seen', '1');
+    } catch {
+      return;
+    }
+    const welcome = document.getElementById('sada-welcome');
+    welcome.hidden = false;
+    const dismiss = () => { welcome.hidden = true; };
+    window.addEventListener('keydown', dismiss, { once: true });
+    window.setTimeout(dismiss, 1000);
+  })();
+</script>
 <!-- Main Mobile Canvas Container -->
 <main class="w-full min-h-screen bg-[#fafbfc] flex flex-col relative overflow-hidden" data-purpose="mobile-container">
 <!-- BEGIN: HeroSection -->
@@ -200,7 +284,7 @@
           الحل.. كيف صدى بتحلها؟
         </h2>
 <!-- Process Flow (RTL: Right = Step 1, Center = Step 2, Left = Step 3) -->
-<div class="w-full max-w-4xl flex items-center justify-between px-4">
+<div class="sada-process w-full max-w-4xl flex items-center justify-between px-4">
 <!-- Step 1: موظف بيحكي -->
 <div class="flex flex-col items-center text-center max-w-[200px]">
 <div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center text-[#371569] mb-4 shadow-sm border border-slate-200 transition-transform hover:scale-105">
@@ -213,7 +297,7 @@
 </div>
 <h3 class="text-lg md:text-xl font-bold text-[#2d0e57] mb-2 font-serif">موظف بيحكي</h3>
 <p class="text-xs md:text-sm text-slate-500 font-serif leading-relaxed">
-      يششارك رأيه ومشكلته بدون أسم
+      يشارك رأيه ومشكلته بدون اسم
     </p>
 </div>
 <!-- Flow Arrow Left -->

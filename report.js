@@ -74,12 +74,18 @@ function renderReport(report) {
 async function loadReport() {
   try {
     const messages = JSON.parse(sessionStorage.getItem('sada-demo-messages') || '[]');
-const response = await fetch('/api/v1/summarize', {
-  method: 'POST',
-  cache: 'no-store',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ messages }),
-});
+    if (!Array.isArray(messages)) throw new Error('Invalid demo session');
+    if (messages.length < 5) {
+      setText('#report-status', 'التقرير يظهر بعد ٥ ملاحظات في نفس التبويب. العدد المتبقي: ' + (5 - messages.length));
+      return;
+    }
+
+    const response = await fetch('/api/v1/summarize', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages }),
+    });
     if (!response.ok) throw new Error('Report unavailable');
     const report = await response.json();
     if (report.status === 'insufficient_responses') {
@@ -97,7 +103,7 @@ const response = await fetch('/api/v1/summarize', {
     document.querySelector('#report-content').hidden = false;
     document.querySelector('#report-status').hidden = true;
   } catch (error) {
-    setText('#report-status', 'تعذّر تحميل التقرير التجريبي. تحقّقي من تشغيل الخادم ثم حدّثي الصفحة.');
+    setText('#report-status', 'تعذّر تحميل التقرير التجريبي. حدّثي الصفحة للمحاولة مرة أخرى.');
     console.error(error);
   }
 }

@@ -3,7 +3,7 @@ import os
 from functools import lru_cache
 from threading import Lock
 
-MOODS = {"إيجابي": "positive", "محايد": "neutral", "سلبي": "negative"}
+from analyze import OTHER
 summary_lock = Lock()
 
 
@@ -12,12 +12,16 @@ def summarize_metrics(lines):
     from ai1_summary_final import ai1_summarize_20
 
     result = ai1_summarize_20(list(lines))
-    return result["summary_ar"], MOODS[result["sentiment"]], result["sentiment_score"] / 100
+    return result["summary_ar"]
 
 
 def add_gemini_summary(report, response_count):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key or key == "ضع المفتاح هنا":
+        return "local"
+
+    recognized = [topic for topic in report["top_themes"] if topic["theme"] != OTHER]
+    if not recognized:
         return "local"
 
     lines = [
@@ -27,14 +31,17 @@ def add_gemini_summary(report, response_count):
     ]
     lines.extend(
         "موضوع {}: ظهر في {} إجابات".format(topic["theme"], topic["count"])
-        for topic in report["top_themes"]
+        for topic in recognized
     )
 
+    if not summary_lock.acquire(blocking=False):
+        return "fallback"
     try:
-        with summary_lock:
-            summary, mood, score = summarize_metrics(tuple(lines))
+        summary = summarize_metrics(tuple(lines))
     except Exception as error:
         logging.warning("Gemini summary unavailable (%s); using local summary.", type(error).__name__)
         return "fallback"
-    report.update(summary=summary, sentiment=mood, sentiment_score=score)
+    finally:
+        summary_lock.release()
+    report["summary"] = summary
     return "gemini"
