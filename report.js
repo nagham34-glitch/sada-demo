@@ -73,7 +73,13 @@ function renderReport(report) {
 
 async function loadReport() {
   try {
-    const response = await fetch('/api/v1/report', { cache: 'no-store' });
+    const messages = JSON.parse(sessionStorage.getItem('sada-demo-messages') || '[]');
+const response = await fetch('/api/v1/summarize', {
+  method: 'POST',
+  cache: 'no-store',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ messages }),
+});
     if (!response.ok) throw new Error('Report unavailable');
     const report = await response.json();
     if (report.status === 'insufficient_responses') {
