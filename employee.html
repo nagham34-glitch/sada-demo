@@ -1,0 +1,232 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>صفحة الموظف – صدى</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Amiri & Noto Serif Arabic fallback to emulate FreeSerif typography for Arabic -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&amp;family=Noto+Serif+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              purple: '#531b7b',
+              purpleLight: '#652396',
+              cyan: '#38bdf8',
+              teal: '#2dd4bf',
+              bgLight: '#fafafa',
+              borderLight: '#dbeafe',
+              textDark: '#1e1b4b',
+              muted: '#64748b'
+            }
+          },
+          fontFamily: {
+            arabic: ['FreeSerif', 'Noto Serif Arabic', 'Amiri', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="custom-typography">
+    @font-face {
+      font-family: 'FreeSerif';
+      src: local('FreeSerif'), local('Free Serif');
+      font-weight: normal;
+      font-style: normal;
+    }
+    body {
+      font-family: 'FreeSerif', 'Noto Serif Arabic', 'Amiri', serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+<style data-purpose="decorative-shapes">
+    /* Fluid background waves matching the snapshot */
+    .bg-wave-top-left {
+      position: absolute;
+      top: -30px;
+      left: -40px;
+      width: 260px;
+      height: 240px;
+      background: radial-gradient(circle at 20% 20%, rgba(94, 234, 212, 0.45), rgba(167, 139, 250, 0.35) 60%, transparent 80%);
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      filter: blur(16px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-wave-bottom-right {
+      position: absolute;
+      bottom: -40px;
+      right: -30px;
+      width: 280px;
+      height: 220px;
+      background: radial-gradient(circle at 80% 80%, rgba(45, 212, 191, 0.5), rgba(192, 132, 252, 0.3) 60%, transparent 80%);
+      border-radius: 50% 40% 30% 60% / 50% 60% 40% 40%;
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="bg-[#f3f4f8] min-h-screen flex items-center justify-center p-3 md:p-8 text-[#1f2937]">
+<!-- BEGIN: MainContainer -->
+<!-- Central desktop presentation card imitating the exact screen proportions -->
+<main class="relative w-full max-w-[440px] bg-white rounded-[38px] shadow-[0_12px_45px_rgba(40,30,80,0.08)] border border-slate-100 overflow-hidden flex flex-col px-7 py-7 transition-all duration-300" data-purpose="employee-feedback-screen">
+<!-- Top-Left Organic Decorative Blob -->
+<div aria-hidden="true" class="bg-wave-top-left"></div>
+<!-- Bottom-Right Organic Decorative Blob -->
+<div aria-hidden="true" class="bg-wave-bottom-right"></div>
+<div class="relative z-10 flex flex-col h-full">
+<!-- BEGIN: HeaderSection -->
+<!-- Sada Brand Logo & Waveform Icon -->
+<header class="flex items-center gap-3 pt-1 pb-4 justify-between" data-purpose="brand-header"><a href="/" class="text-xs text-[#531b7b] hover:text-[#431463] font-medium transition duration-150 flex items-center gap-1 hover:underline"><span>العودة للرئيسية</span><svg class="w-3.5 h-3.5 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg></a>
+<div class="text-right flex flex-col items-end">
+<span class="text-2xl font-bold tracking-tight text-[#1c183a] leading-none" style="font-family: inherit;">صــدى</span>
+<span class="text-[11px] tracking-[0.25em] text-[#4338ca] font-semibold mt-0.5">SADA</span>
+</div>
+<!-- Colorful Audio Waveform Indicator -->
+<div aria-label="Audio wave icon" class="flex items-center gap-[3.5px] h-8 pl-1">
+<span class="w-[3.5px] h-3.5 bg-gradient-to-t from-teal-400 to-teal-300 rounded-full"></span>
+<span class="w-[3.5px] h-6 bg-gradient-to-t from-teal-500 to-cyan-400 rounded-full"></span>
+<span class="w-[3.5px] h-7 bg-gradient-to-t from-purple-800 to-indigo-600 rounded-full"></span>
+<span class="w-[3.5px] h-5 bg-gradient-to-t from-purple-700 to-fuchsia-600 rounded-full"></span>
+<span class="w-[3.5px] h-2.5 bg-gradient-to-t from-purple-500 to-pink-500 rounded-full"></span>
+</div>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: HeroIllustration -->
+<!-- Visual Avatar with Speech Bubble -->
+<section class="flex flex-col items-center justify-center pt-3 pb-2" data-purpose="illustration">
+<div class="relative w-28 h-28 flex items-center justify-center">
+<!-- Light Cyan Circular Backdrop -->
+<div class="absolute inset-0 rounded-full bg-[#dcfce7]/40 backdrop-blur-sm -translate-y-0.5 translate-x-1"></div>
+<div class="absolute inset-1 rounded-full bg-[#e0f7f6]"></div>
+<!-- User Person Contour -->
+<svg class="w-16 h-16 text-[#581c87] relative z-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 64 64">
+<!-- Head Circle -->
+<circle cx="32" cy="23" r="10.5"></circle>
+<!-- Body Shoulders -->
+<path d="M16 48c0-8.5 7.2-13 16-13s16 4.5 16 13"></path>
+</svg>
+<!-- Floating Purple Speech Bubble with Three Dots -->
+<div class="absolute -top-1 -right-0.5 bg-white border-[2.5px] border-[#5b21b6] rounded-2xl px-2.5 py-1.5 shadow-sm z-20 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#5b21b6]"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#5b21b6]"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#5b21b6]"></span>
+<!-- Bubble tail notch -->
+<div class="absolute -bottom-1.5 left-2.5 w-2 h-2 bg-white border-b-[2.5px] border-l-[2.5px] border-[#5b21b6] transform -rotate-45"></div>
+</div>
+</div>
+</section>
+<!-- END: HeroIllustration -->
+<!-- BEGIN: TitlesSection -->
+<section class="text-center mt-3 mb-5" data-purpose="title-and-subtitle">
+<h1 class="text-3xl font-bold text-[#191438] mb-1.5" style="font-weight: 700;">
+          شارك رأيك بحرية
+        </h1>
+<p class="text-slate-700 text-base font-normal tracking-wide" style="font-weight: 400;">
+          احكي عن أسبوعك في العمل.. بدون اسم
+        </p>
+</section>
+<!-- END: TitlesSection -->
+<!-- BEGIN: FeedbackForm -->
+<form class="flex flex-col gap-4" data-purpose="feedback-form">
+<!-- Textarea Card Container -->
+<div class="relative bg-white border border-slate-200/90 rounded-[22px] p-4 shadow-[0_2px_12px_rgba(0,0,0,0.02)] transition focus-within:border-purple-300 focus-within:ring-2 focus-within:ring-purple-100">
+<textarea class="w-full resize-none border-0 p-0 text-slate-800 placeholder:text-slate-400/80 focus:ring-0 text-base leading-relaxed bg-transparent outline-none" id="feedback-input" aria-label="ملاحظتك" required maxlength="1000" placeholder="أكتب هنا ما رأيك، ما الذِي كان جيدًا؟
+وما الذِي يحتاج إلى تحسين؟ ..." rows="5" style="font-family: inherit; font-weight: 400;"></textarea>
+<!-- Character Counter (bottom-left) -->
+<div class="flex justify-start items-center pt-2">
+<span class="text-xs text-slate-400 tracking-wider font-sans font-medium" id="char-counter" dir="ltr">0 / 1000</span>
+</div>
+</div>
+<!-- Primary Submit Button -->
+<button class="w-full bg-[#531b7b] hover:bg-[#431463] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl md:rounded-full font-normal text-lg flex items-center justify-center gap-3 shadow-md shadow-purple-900/10 transition-all duration-150" style="font-weight: 400;" type="submit">
+<!-- Send Flight Icon -->
+<svg class="w-5 h-5 text-white transform rotate-180" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<line x1="22" x2="11" y1="2" y2="13"></line>
+<polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+</svg>
+<span>ابعت بدون اسم</span>
+</button>
+<p id="feedback-status" role="status" class="text-center text-[#431463]"></p>
+</form>
+<!-- END: FeedbackForm -->
+<!-- BEGIN: TrustAndSecuritySection -->
+<!-- 3-Column Privacy Banner -->
+<footer class="mt-6 mb-2 bg-white/90 border border-slate-200/90 rounded-2xl py-3 px-2 shadow-[0_1px_4px_rgba(0,0,0,0.02)]" data-purpose="privacy-features">
+<div class="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 text-center items-stretch">
+<!-- Column 1: No Identity / Fingerprint -->
+<div class="flex flex-col items-center justify-start px-1.5 py-1">
+<div aria-hidden="true" class="text-[#531b7b] mb-1.5">
+<!-- Fingerprint with diagonal strike slash -->
+<svg class="w-6 h-6 stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M18.9 7a8 8 0 0 0-13.8 0"></path>
+<path d="M12 2a10 10 0 0 0-9.2 6.1"></path>
+<path d="M21.2 8.1A10 10 0 0 0 12 2"></path>
+<path d="M5.1 11.2a6 6 0 0 0 13.8 0"></path>
+<path d="M8.5 13.5a3.5 3.5 0 0 0 7 0"></path>
+<path d="M12 11v3"></path>
+<!-- Slash line representing anonymity -->
+<line stroke="currentColor" stroke-width="2" x1="3" x2="21" y1="3" y2="21"></line>
+</svg>
+</div>
+<p class="text-[11.5px] leading-tight text-slate-800 font-normal">
+              بدون<br>اسم أو بيانات شخصية
+            </p>
+</div>
+<!-- Column 2: No Login / Community -->
+<div class="flex flex-col items-center justify-start px-1.5 py-1">
+<div aria-hidden="true" class="text-[#531b7b] mb-1.5">
+<!-- Users / Team icon -->
+<svg class="w-6 h-6 stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+</div>
+<p class="text-[11.5px] leading-tight text-slate-800 font-normal">
+              بدون<br>تسجيل دخول
+            </p>
+</div>
+<!-- Column 3: Secure / Shield with Checkmark -->
+<div class="flex flex-col items-center justify-start px-1.5 py-1">
+<div aria-hidden="true" class="text-[#531b7b] mb-1.5">
+<!-- Shield with checkmark -->
+<svg class="w-6 h-6 stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+</div>
+<p class="text-[11.5px] leading-tight text-slate-800 font-normal">
+              آمن<br>وسري
+            </p>
+</div>
+</div>
+</footer>
+<!-- END: TrustAndSecuritySection -->
+</div>
+</main>
+<!-- END: MainContainer -->
+<!-- BEGIN: InteractiveScripts -->
+<script data-purpose="char-counter-handler">
+    // Dynamically update character count
+    const feedbackInput = document.getElementById('feedback-input');
+    const charCounter = document.getElementById('char-counter');
+
+    if (feedbackInput && charCounter) {
+      feedbackInput.addEventListener('input', (event) => {
+        const currentLength = event.target.value.length;
+        charCounter.textContent = `${currentLength} / 1000`;
+      });
+    }
+  </script>
+<!-- END: InteractiveScripts -->
+
+
+<script src="employee.js"></script>
+</body></html>

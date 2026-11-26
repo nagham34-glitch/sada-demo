@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>لوحة المدير – صدى</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Typography styles defining FreeSerif and Amiri hierarchy -->
+<style data-purpose="typography">
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+    body {
+      font-family: 'FreeSerif', 'Amiri', serif;
+      text-align: right;
+    }
+
+    .main-heading {
+      font-size: 32px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 22px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .body-text {
+      font-size: 17px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+  </style>
+<!-- Custom radial gauge indicator styles -->
+<style data-purpose="chart-styling">
+    .conic-meter {
+      background: conic-gradient(#00bfa5 0% var(--pulse, 0%), #e2e8f0 var(--pulse, 0%) 100%);
+    }
+  </style>
+<style>
+    [hidden] { display: none !important; }
+    [data-risk="medium"] { background: #fffbeb; border-color: #fde68a; }
+    [data-risk="medium"] span, [data-risk="medium"] svg { color: #92400e; }
+    [data-risk="low"] { background: #ecfdf5; border-color: #a7f3d0; }
+    [data-risk="low"] span, [data-risk="low"] svg { color: #065f46; }
+</style>
+<script src="report.js" defer></script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-slate-100 to-indigo-50/40 text-slate-800 min-h-screen antialiased overflow-x-hidden selection:bg-purple-100 selection:text-purple-900">
+<!-- BEGIN: MainContainer -->
+<div class="max-w-[1000px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+<!-- BEGIN: TopHeader -->
+<header class="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 pb-2" data-purpose="app-header">
+<!-- Left side: User badge and Return navigation -->
+<div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
+<a class="body-text text-[#3b1d60] hover:text-[#52258a] font-semibold transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-purple-300 rounded px-1" href="/">
+<span>العودة للرئيسية</span>
+<span aria-hidden="true">←</span>
+</a>
+<div class="inline-flex items-center gap-2 bg-[#3b1d60] text-white px-5 py-2 rounded-full shadow-sm text-[16px] font-medium tracking-wide">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>لوحة المدير</span>
+</div>
+</div>
+<!-- Right side: Brand Logo -->
+<div class="flex items-center gap-3">
+<div class="text-right">
+<div class="text-3xl font-extrabold text-[#3b1d60] leading-none tracking-tight">صدى</div>
+<div class="text-[11px] font-bold tracking-[0.25em] text-slate-500 uppercase mt-0.5">SADA</div>
+</div>
+<!-- Soundwave Identity Icon -->
+<div aria-hidden="true" class="flex items-center gap-1 h-9 px-1">
+<span class="w-1.5 h-4 bg-teal-400 rounded-full animate-pulse"></span>
+<span class="w-1.5 h-7 bg-teal-500 rounded-full"></span>
+<span class="w-1.5 h-9 bg-purple-700 rounded-full"></span>
+<span class="w-1.5 h-6 bg-purple-800 rounded-full"></span>
+<span class="w-1.5 h-3 bg-purple-900 rounded-full"></span>
+</div>
+</div>
+</header>
+<!-- END: TopHeader -->
+<p id="report-status" class="body-text" role="status">جارٍ تحميل التقرير التجريبي…</p>
+<div id="report-content" class="space-y-6" hidden>
+<!-- BEGIN: TitleAndFilterBar -->
+<section class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2 border-t border-slate-200/60" data-purpose="report-heading">
+<!-- Title with pulse bar chart icon -->
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-xl bg-purple-100/70 text-[#3b1d60]">
+<svg aria-hidden="true" class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24">
+<path d="M4 19h16v2H4v-2zm1-5h3v4H5v-4zm6-7h3v11h-3V7zm6-4h3v15h-3V3z"></path>
+</svg>
+</div>
+<h1 class="main-heading text-[#3b1d60]">تقرير نبض الفريق</h1>
+</div>
+<!-- Date selector dropdown mock -->
+<div class="inline-flex items-center justify-between gap-3 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm px-4 py-2.5 rounded-2xl body-text text-slate-700 transition focus:outline-none focus:ring-2 focus:ring-purple-400">
+<svg aria-hidden="true" class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span id="report-week" class="font-medium"></span>
+<svg aria-hidden="true" class="w-5 h-5 text-[#3b1d60]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</section>
+<!-- END: TitleAndFilterBar -->
+<!-- BEGIN: WeeklySummaryCard -->
+<article class="bg-[#f5f1fc] border border-purple-200/80 rounded-3xl p-6 sm:p-7 shadow-sm transition hover:shadow-md" data-purpose="weekly-summary">
+<div class="flex items-center gap-3 text-[#3b1d60] mb-3">
+<svg aria-hidden="true" class="w-7 h-7 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<h2 class="card-title text-[#3b1d60]">التلخيص الأسبوعي</h2>
+</div>
+<p id="report-summary" class="body-text text-slate-700 leading-relaxed pr-10"></p>
+<p id="summary-source" class="text-sm text-slate-600 mt-2 pr-10"></p>
+</article>
+<!-- END: WeeklySummaryCard -->
+<!-- BEGIN: KeyMetricsGrid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6" data-purpose="status-indicators">
+<!-- Right Card: Pulse Metric Gauge -->
+<article class="bg-gradient-to-br from-teal-50/70 to-emerald-50/40 border border-teal-100/90 rounded-3xl p-6 shadow-sm flex items-center justify-between" data-purpose="pulse-score-card">
+<div class="flex items-center gap-4">
+<!-- Circular meter visualization (35%) -->
+<div class="relative w-24 h-24 rounded-full conic-meter p-3 shadow-inner flex items-center justify-center">
+<div class="w-full h-full bg-white rounded-full flex flex-col items-center justify-center shadow-sm">
+<span id="report-pulse" class="text-2xl font-bold text-slate-800 leading-none"></span>
+<span class="text-[12px] font-medium text-slate-400 mt-1">/ 100</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-teal-900">
+<span class="card-title text-teal-900">مؤشر النبض</span>
+<svg aria-hidden="true" class="w-7 h-7 text-teal-600 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</article>
+<!-- Left Card: Turnover Risk Indicator -->
+<article class="bg-rose-50/60 border border-rose-100 rounded-3xl p-6 shadow-sm flex items-center justify-between" data-purpose="turnover-risk-card">
+<div>
+<span id="report-risk" class="text-4xl font-black text-rose-900 tracking-tight"></span>
+</div>
+<div class="flex items-center gap-2 text-rose-800">
+<span class="card-title text-rose-900">خطر الترك</span>
+<svg aria-hidden="true" class="w-7 h-7 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</article>
+</section>
+<!-- END: KeyMetricsGrid -->
+<!-- BEGIN: KeyTopicsSection -->
+<section class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-7 shadow-sm space-y-4" data-purpose="key-topics-list">
+<!-- Section Header -->
+<div class="flex items-center justify-end gap-3 pb-3 border-b border-slate-100">
+<h2 class="card-title text-[#3b1d60]">أبرز المواضيع (3)</h2>
+<svg aria-hidden="true" class="w-6 h-6 text-[#3b1d60]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Topics Rows -->
+<div class="space-y-3">
+<!-- Topic 1 -->
+<div data-topic class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/80 hover:bg-purple-50/40 transition">
+<span data-count class="text-xl font-bold text-slate-700 min-w-[28px] text-center"></span>
+<div class="flex items-center gap-4">
+<span data-theme class="body-text font-semibold text-slate-800"></span>
+<div class="p-2 bg-purple-50 text-[#3b1d60] rounded-xl">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-slate-200/70 text-slate-700 text-sm font-medium rounded-full">
+<span data-trend></span>
+</span>
+</div>
+</div>
+<!-- Topic 2 -->
+<div data-topic class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/80 hover:bg-purple-50/40 transition">
+<span data-count class="text-xl font-bold text-slate-700 min-w-[28px] text-center"></span>
+<div class="flex items-center gap-4">
+<span data-theme class="body-text font-semibold text-slate-800"></span>
+<div class="p-2 bg-purple-50 text-[#3b1d60] rounded-xl">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-slate-200/70 text-slate-700 text-sm font-medium rounded-full">
+<span data-trend></span>
+</span>
+</div>
+</div>
+<!-- Topic 3 -->
+<div data-topic class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/80 hover:bg-purple-50/40 transition">
+<span data-count class="text-xl font-bold text-slate-700 min-w-[28px] text-center"></span>
+<div class="flex items-center gap-4">
+<span data-theme class="body-text font-semibold text-slate-800"></span>
+<div class="p-2 bg-purple-50 text-[#3b1d60] rounded-xl">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-slate-200/70 text-slate-700 text-sm font-medium rounded-full">
+<span data-trend></span>
+</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: KeyTopicsSection -->
+<!-- BEGIN: SuggestedActionsSection -->
+<section class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-7 shadow-sm space-y-4" data-purpose="suggested-actions">
+<!-- Section Header -->
+<div class="flex items-center justify-end gap-3 pb-3 border-b border-slate-100">
+<h2 class="card-title text-[#3b1d60]">الاجراءات المقترحة (3)</h2>
+<svg aria-hidden="true" class="w-6 h-6 text-[#3b1d60]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Actions List -->
+<div class="space-y-3">
+<!-- Action 1: High Priority -->
+<div data-action-row class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/70 hover:bg-slate-100/60 transition">
+<span data-priority class="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-100 text-rose-800 text-sm font-semibold rounded-full"></span>
+<div class="flex items-center gap-3">
+<span data-action-text class="body-text text-slate-800 font-medium"></span>
+<div class="w-6 h-6 rounded-full border-2 border-teal-500 text-teal-600 flex items-center justify-center flex-shrink-0">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Action 2: Medium Priority -->
+<div data-action-row class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/70 hover:bg-slate-100/60 transition">
+<span data-priority class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100 text-amber-900 text-sm font-semibold rounded-full"></span>
+<div class="flex items-center gap-3">
+<span data-action-text class="body-text text-slate-800 font-medium"></span>
+<div class="w-6 h-6 rounded-full border-2 border-teal-500 text-teal-600 flex items-center justify-center flex-shrink-0">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Action 3: Low Priority -->
+<div data-action-row class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/70 hover:bg-slate-100/60 transition">
+<span data-priority class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-emerald-800 text-sm font-semibold rounded-full"></span>
+<div class="flex items-center gap-3">
+<span data-action-text class="body-text text-slate-800 font-medium"></span>
+<div class="w-6 h-6 rounded-full border-2 border-teal-500 text-teal-600 flex items-center justify-center flex-shrink-0">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: SuggestedActionsSection -->
+<!-- BEGIN: AnonymousQuotesSection -->
+<article class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-7 shadow-sm space-y-4" data-purpose="team-quotes">
+<div class="flex items-center justify-end gap-2.5 pb-2">
+<h2 class="card-title text-[#3b1d60]">اقتباسات من الفريق (بدون أسماء)</h2>
+<svg aria-hidden="true" class="w-6 h-6 text-[#3b1d60] flex-shrink-0" fill="currentColor" viewbox="0 0 24 24">
+<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path>
+</svg>
+</div>
+<div id="report-quotes" class="space-y-3"><div class="bg-[#f5f1fc] border border-purple-150 rounded-2xl p-5 flex items-center gap-5">
+<span aria-hidden="true" class="text-4xl text-purple-400 font-serif leading-none select-none font-black">❝</span>
+<blockquote class="body-text text-slate-800 font-medium leading-relaxed flex-1"></blockquote>
+</div></div>
+</article>
+<!-- END: AnonymousQuotesSection -->
+<!-- BEGIN: InformationalDisclaimerFooter -->
+<footer class="bg-slate-200/50 border border-slate-200/80 rounded-2xl py-3 px-5 text-center text-slate-600 body-text flex items-center justify-center gap-2" data-purpose="demo-disclaimer">
+<span>البيانات المعروضة بيانات تجريبية افتراضية، للعرض التوضيحي فقط.</span>
+<svg aria-hidden="true" class="w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</footer>
+</div>
+<!-- END: InformationalDisclaimerFooter -->
+</div>
+<!-- END: MainContainer -->
+</body></html>

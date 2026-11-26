@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>صفحة الهبوط – صدى</title>
+<!-- FreeSerif Font CDN -->
+<link href="https://fonts.cdnfonts.com/css/freeserif" rel="stylesheet"/>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['FreeSerif', 'serif'],
+          },
+          colors: {
+            sada: {
+              purpleDark: '#200742',
+              purpleDeep: '#2c1257',
+              purplePrimary: '#371569',
+              teal: '#00cbb6',
+              tealDark: '#019e91',
+              tealCardIcon: '#04a79b',
+              graySub: '#585e71',
+              cardBg: '#ffffff',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Typography & Specific Layout Styles -->
+<style data-purpose="typography">
+    @import url('https://fonts.cdnfonts.com/css/freeserif');
+
+    body {
+      font-family: 'FreeSerif', serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-purpose="custom-decorations">
+    /* Subtle wave mask overlay for the hero bottom border */
+    .hero-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .hero-wave svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 48px;
+    }
+  </style>
+</head>
+<body id="home" class="bg-[#f6f8fc] text-slate-800 antialiased min-h-screen flex justify-center selection:bg-teal-400 selection:text-white font-normal">
+<!-- Main Mobile Canvas Container -->
+<main class="w-full min-h-screen bg-[#fafbfc] flex flex-col relative overflow-hidden" data-purpose="mobile-container">
+<!-- BEGIN: HeroSection -->
+<header class="relative w-full overflow-hidden text-white shrink-0" data-purpose="hero-section"><!-- Desktop Background Image Container with Gradient Overlay -->
+<div class="absolute inset-0 z-0">
+<img alt="مكتب تقني بنفسجي مع موجات صوتية مضيئة" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWdpjnzZDZkTXZnpQYqd4esVcWw3pkGgM55DxpSpbaDK7s-UWRWCOq8bGsG05a0XyTxD1NA4pzizp9v8hepZpJTASxt5KryIlP4U4oT6Vz4MNqDSj__fl1fWbwv_Y2sB3FtCqTybGuxWiIPkOvy0T8XbF6cWaQSCu3c64figXEGU_Kf2hW654Z0PWclKXeufX16OPg0W0w1z7hs7rwtHNyr4qU8jnz1bAxWLIkBusXdxJykl9KcgS55A"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#260b52]/75 to-[#24084f]/95"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#200742]/90 via-transparent to-[#180436]/40"></div>
+</div>
+<div class="relative z-10 max-w-6xl mx-auto w-full px-8 pt-8 pb-28 flex flex-col min-h-[580px] justify-between">
+<!-- Desktop Navigation Bar -->
+<nav aria-label="شريط التنقل العلوي" class="flex items-center justify-between w-full pb-6 border-b border-white/10" data-purpose="main-nav">
+<!-- Logo & Brand (Right in RTL) -->
+<div class="flex items-center gap-3">
+<div aria-hidden="true" class="flex items-center gap-[4px] h-7">
+<span class="w-[4px] h-4 bg-[#00e3cd] rounded-full"></span>
+<span class="w-[4px] h-6 bg-[#00e3cd] rounded-full"></span>
+<span class="w-[4px] h-8 bg-[#00e3cd] rounded-full"></span>
+<span class="w-[4px] h-5 bg-[#00e3cd] rounded-full"></span>
+</div>
+<div class="flex flex-col leading-none">
+<span class="text-3xl font-bold tracking-tight text-white font-serif">صدى</span>
+<span class="text-[11px] tracking-[0.25em] font-normal text-white/90">SADA</span>
+</div>
+</div>
+<!-- Menu Links (Left in RTL) -->
+<div class="flex items-center gap-8 text-base font-normal">
+<a class="relative pb-1 text-white font-serif transition" href="#home">
+        الرئيسية
+        <span class="absolute bottom-0 right-0 left-0 h-[2.5px] bg-[#00e3cd] rounded-full"></span>
+</a>
+<a class="text-white/80 hover:text-white font-serif transition" href="#about">عن صدى</a>
+<a class="text-white/80 hover:text-white font-serif transition" href="#demo">الديمو</a>
+</div>
+</nav>
+<!-- Hero Content (Text & Call to Action on the right side) -->
+<div class="flex items-center justify-between mt-12 w-full">
+<!-- Left spacing placeholder to let background employee graphics shine -->
+<div class="hidden md:block flex-1"></div>
+<!-- Right content block -->
+<div class="flex flex-col items-start text-right max-w-xl pr-4 md:pr-10">
+<h1 class="text-6xl md:text-7xl font-bold tracking-tight text-white mb-3 drop-shadow-sm font-serif leading-tight">
+        صدى
+      </h1>
+<p class="text-2xl md:text-3xl font-normal text-white leading-snug mb-3 drop-shadow font-serif">
+        صوتك بيوصل، بدون اسم
+      </p>
+<p class="text-base md:text-lg font-normal text-white/85 mb-8 font-serif leading-relaxed">
+        منصة رقمية لمستقبل العمل
+      </p>
+<!-- CTA Button: جرب الديمو -->
+<a class="inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#00d8c1] to-[#01bda9] text-white text-base font-normal shadow-xl shadow-teal-950/40 hover:brightness-105 hover:-translate-y-0.5 active:scale-95 transition-all" data-purpose="hero-cta-button" href="#demo">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polygon fill="currentColor" points="10 8 16 12 10 16 10 8"></polygon>
+</svg>
+<span class="font-serif text-lg">جرب الديمو</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Curvy Wave Transition -->
+<div aria-hidden="true" class="hero-wave pointer-events-none">
+<svg preserveaspectratio="none" viewbox="0 0 500 60">
+<path d="M0,0 C150,55 350,-25 500,28 L500,60 L0,60 Z" fill="#fafbfc"></path>
+<path d="M0,25 C130,55 320,-10 500,32 L500,60 L0,60 Z" fill="#fafbfc" opacity="0.6"></path>
+</svg>
+</div></header>
+<!-- END: HeroSection -->
+<!-- Central Body Wrapper -->
+<div class="w-full max-w-6xl mx-auto px-6 py-12 flex flex-col gap-16">
+<!-- BEGIN: ProblemSection -->
+<section aria-labelledby="problem-heading" class="flex flex-col items-center" data-purpose="problem-section">
+<!-- Section Title -->
+<h2 class="text-2xl md:text-3xl font-bold text-[#2d0e57] text-center mb-8 tracking-tight font-serif" id="problem-heading">
+          المشكلة.. ليش عملنا صدى؟
+        </h2>
+<!-- Problem Cards Container (3 Cards) -->
+<div class="w-full grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: 40,000$ -->
+<div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-md border border-slate-100 flex flex-col items-center text-center transition-all hover:-translate-y-1">
+<div class="w-16 h-16 flex items-center justify-center text-sada-tealDark mb-3 bg-cyan-50/50 rounded-2xl">
+<svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+<path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+<path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+</svg>
+</div>
+<span class="text-3xl font-bold text-[#341164] tracking-tight mb-2 font-serif">
+      40,000$
+    </span>
+<p class="text-sm md:text-base text-slate-600 font-serif leading-relaxed">
+      تكلفة كل موظف بيبترك الشركة
+    </p>
+</div>
+<!-- Card 2: 70% -->
+<div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-md border border-slate-100 flex flex-col items-center text-center transition-all hover:-translate-y-1">
+<div class="w-16 h-16 flex items-center justify-center text-sada-tealDark mb-3 bg-cyan-50/50 rounded-2xl">
+<svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="m3 3 18 18"></path>
+<path d="M9 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-.59 1.41"></path>
+<path d="m3 11 2 2h4l4 4V9"></path>
+<path d="M4 17h1"></path>
+</svg>
+</div>
+<span class="text-3xl font-bold text-[#341164] tracking-tight mb-2 font-serif">
+      70%
+    </span>
+<p class="text-sm md:text-base text-slate-600 font-serif leading-relaxed">
+      من الموظفين ساكتين
+    </p>
+</div>
+<!-- Card 3: 1 من 3 -->
+<div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-md border border-slate-100 flex flex-col items-center text-center transition-all hover:-translate-y-1">
+<div class="w-16 h-16 flex items-center justify-center text-sada-tealDark mb-3 bg-cyan-50/50 rounded-2xl">
+<svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+</div>
+<span class="text-3xl font-bold text-[#341164] tracking-tight mb-2 font-serif">
+      1 من 3
+    </span>
+<p class="text-sm md:text-base text-slate-600 font-serif leading-relaxed">
+      موظفين بيبترك الشغل بصمت
+    </p>
+</div>
+</div>
+</section>
+<!-- END: ProblemSection -->
+<!-- BEGIN: SolutionSection -->
+<section aria-labelledby="solution-heading" class="flex flex-col items-center pt-2" id="about" data-purpose="solution-section">
+<!-- Section Title -->
+<h2 class="text-2xl md:text-3xl font-bold text-[#2d0e57] text-center mb-10 tracking-tight font-serif" id="solution-heading">
+          الحل.. كيف صدى بتحلها؟
+        </h2>
+<!-- Process Flow (RTL: Right = Step 1, Center = Step 2, Left = Step 3) -->
+<div class="w-full max-w-4xl flex items-center justify-between px-4">
+<!-- Step 1: موظف بيحكي -->
+<div class="flex flex-col items-center text-center max-w-[200px]">
+<div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center text-[#371569] mb-4 shadow-sm border border-slate-200 transition-transform hover:scale-105">
+<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24">
+<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+<line stroke-width="2.8" x1="9" x2="9.01" y1="10" y2="10"></line>
+<line stroke-width="2.8" x1="12" x2="12.01" y1="10" y2="10"></line>
+<line stroke-width="2.8" x1="15" x2="15.01" y1="10" y2="10"></line>
+</svg>
+</div>
+<h3 class="text-lg md:text-xl font-bold text-[#2d0e57] mb-2 font-serif">موظف بيحكي</h3>
+<p class="text-xs md:text-sm text-slate-500 font-serif leading-relaxed">
+      يششارك رأيه ومشكلته بدون أسم
+    </p>
+</div>
+<!-- Flow Arrow Left -->
+<div aria-hidden="true" class="flex items-center justify-center text-[#371569] px-2 mb-6">
+<svg class="w-8 h-8 text-[#371569]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</div>
+<!-- Step 2: AI بيلخص -->
+<div class="flex flex-col items-center text-center max-w-[200px]">
+<div class="w-20 h-20 rounded-full bg-cyan-50 flex items-center justify-center text-[#04a79b] mb-4 shadow-sm border border-teal-100 transition-transform hover:scale-105">
+<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="16" rx="2" width="16" x="4" y="4"></rect>
+<text fill="currentColor" font-size="7" font-weight="bold" stroke="none" x="6.5" y="15">AI</text>
+<path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+</svg>
+</div>
+<h3 class="text-lg md:text-xl font-bold text-[#2d0e57] mb-2 font-serif">AI بيلخص</h3>
+<p class="text-xs md:text-sm text-slate-500 font-serif leading-relaxed">
+      يجمع الآراء ويحولها لملخص واضح
+    </p>
+</div>
+<!-- Flow Arrow Left -->
+<div aria-hidden="true" class="flex items-center justify-center text-[#371569] px-2 mb-6">
+<svg class="w-8 h-8 text-[#371569]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</div>
+<!-- Step 3: مدير بيصلح -->
+<div class="flex flex-col items-center text-center max-w-[200px]">
+<div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center text-[#04a79b] mb-4 shadow-sm border border-slate-200 transition-transform hover:scale-105">
+<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24">
+<circle cx="12" cy="7" r="4"></circle>
+<path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2"></path>
+<path d="M12 11v5l1 1-1 1-1-1 1-1z" fill="currentColor"></path>
+</svg>
+</div>
+<h3 class="text-lg md:text-xl font-bold text-[#2d0e57] mb-2 font-serif">مدير بيصلح</h3>
+<p class="text-xs md:text-sm text-slate-500 font-serif leading-relaxed">
+      يشوف التلخيص ويأخذ إجراء
+    </p>
+</div>
+</div>
+</section>
+<!-- END: SolutionSection -->
+<!-- BEGIN: ActionSection -->
+<section class="my-4 p-8 md:p-12 bg-slate-100/70 rounded-3xl border border-slate-200/80 flex flex-col items-center max-w-3xl mx-auto w-full shadow-sm" id="demo" data-purpose="portal-access-card">
+<h2 class="text-2xl md:text-3xl font-bold text-[#2d0e57] mb-6 text-center tracking-tight font-serif">
+    جرّب صدى الآن
+  </h2>
+<!-- Action Buttons Row -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md">
+<!-- Button 1 (Right in RTL): ادخل كموظف -->
+<a class="flex-1 w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-2xl bg-[#019e91] hover:bg-[#008f83] text-white text-base font-serif shadow-md shadow-teal-900/10 hover:-translate-y-0.5 active:scale-95 transition-all text-center" data-purpose="employee-login-button" href="/employee.html">
+<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+<span class="font-serif text-base">ادخل كموظف</span>
+</a>
+<!-- Button 2 (Left in RTL): ادخل كمدير -->
+<a class="flex-1 w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-50 text-[#2d0e57] border border-slate-200 text-base font-serif shadow-sm hover:-translate-y-0.5 active:scale-95 transition-all text-center" data-purpose="manager-login-button" href="/manager.html">
+<svg class="w-5 h-5 shrink-0 text-[#2d0e57]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+<span class="font-serif text-base">ادخل كمدير</span>
+</a>
+</div>
+</section>
+<!-- END: ActionSection -->
+</div>
+</main>
+</body></html>
