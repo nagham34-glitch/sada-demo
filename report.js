@@ -86,6 +86,10 @@ async function loadReport() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messages }),
     });
+    if (response.status === 503) {
+      setText('#report-status', 'تعذّر تحليل الملاحظات الآن. حدّثي الصفحة للمحاولة مرة أخرى.');
+      return;
+    }
     if (!response.ok) throw new Error('Report unavailable');
     const report = await response.json();
     if (report.status === 'insufficient_responses') {
@@ -95,7 +99,7 @@ async function loadReport() {
     renderReport(report);
     const source = response.headers.get('X-Sada-Summary');
     const summarySources = {
-      gemini: 'الملخص: Gemini · استنادًا إلى مؤشرات مجمعة',
+           gemini: 'الملخص والمواضيع: تحليل Gemini للملاحظات التجريبية',
       fallback: 'الملخص: تحليل محلي تجريبي · تعذّر الاتصال بـ Gemini',
       local: 'الملخص: تحليل محلي تجريبي',
     };
