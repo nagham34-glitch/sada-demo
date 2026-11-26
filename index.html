@@ -3,6 +3,7 @@
 <html dir="rtl" lang="ar"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap"/>
 <title>صفحة الهبوط – صدى</title>
 <!-- Tailwind CSS CDN with forms and container queries -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -12,7 +13,7 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['Tahoma', 'Arial', 'sans-serif'],
+            serif: ['Cairo', 'Tahoma', 'Arial', 'sans-serif'],
           },
           colors: {
             sada: {
@@ -34,7 +35,7 @@
 <style data-purpose="typography">
 
     body {
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -69,19 +70,37 @@
 <style data-purpose="welcome-screen">
   #sada-welcome[hidden] { display: none; }
   #sada-welcome {
+    --intro-duration: 5000ms;
     position: fixed;
     inset: 0;
     z-index: 100;
+    isolation: isolate;
     display: grid;
     place-items: center;
+    overflow: hidden;
     pointer-events: none;
     background:
-      radial-gradient(ellipse at 25% 75%, #164354 0%, transparent 48%),
-      radial-gradient(ellipse at 80% 20%, #4b1d8a 0%, transparent 54%),
+      radial-gradient(ellipse at 16% 85%, #16535d 0%, transparent 52%),
+      radial-gradient(ellipse at 82% 18%, #562594 0%, transparent 56%),
       #200742;
     color: #fff;
     text-align: center;
-    animation: sada-welcome-reveal 1000ms ease both;
+    animation: sada-welcome-out var(--intro-duration) ease both;
+  }
+  #sada-welcome::before, #sada-welcome::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: clamp(15rem, 55vw, 36rem);
+    aspect-ratio: 1;
+    border: 1px solid #b8f3eb;
+    border-radius: 50%;
+    opacity: 0;
+    animation: sada-welcome-echo 3400ms ease-out both;
+  }
+  #sada-welcome::after {
+    width: clamp(19rem, 67vw, 44rem);
+    animation-delay: 420ms;
   }
   .sada-welcome-brand { padding: 1.5rem; }
   .sada-welcome-mark {
@@ -89,25 +108,47 @@
     direction: ltr;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
-    height: 3.25rem;
-    margin-bottom: 0.6rem;
+    gap: .43rem;
+    height: 3.85rem;
+    margin-bottom: .8rem;
   }
   .sada-welcome-mark i {
-    width: 0.37rem;
+    width: .44rem;
     height: var(--bar-height);
-    background: linear-gradient(#9af8eb, #00cbb6);
+    background: linear-gradient(180deg, #bcfff4, #00cbb6);
+    box-shadow: 0 0 1.3rem #1fa9a066;
     border-radius: 1rem;
-    animation: sada-welcome-note 600ms ease-in-out var(--bar-delay) both;
+    animation: sada-welcome-wave 1450ms cubic-bezier(.4, 0, .2, 1) var(--bar-delay) 2 both;
   }
-  .sada-welcome-name { font-size: clamp(2.5rem, 12vw, 4rem); font-weight: 700; line-height: 1.15; }
-  .sada-welcome-tagline { margin: 0.7rem 0 0; font-size: 1rem; line-height: 1.7; color: #e9e3ff; }
-  @keyframes sada-welcome-note {
-    0%, 100% { transform: scaleY(0.75); }
-    55% { transform: scaleY(1.15); }
+  .sada-welcome-name {
+    font-weight: 800;
+    font-size: clamp(3rem, 13vw, 4.8rem);
+    line-height: 1.2;
+    animation: sada-welcome-in 640ms ease 160ms both;
   }
-  @keyframes sada-welcome-reveal {
-    0%, 75% { opacity: 1; visibility: visible; }
+  .sada-welcome-tagline {
+    margin: .8rem 0 0;
+    color: #eee7ff;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    line-height: 1.7;
+    animation: sada-welcome-in 720ms ease 480ms both;
+  }
+  @keyframes sada-welcome-wave {
+    0%, 100% { transform: scaleY(.86); }
+    42% { transform: scaleY(1.26); }
+    70% { transform: scaleY(.72); }
+  }
+  @keyframes sada-welcome-echo {
+    0% { transform: scale(.52); opacity: 0; }
+    18% { opacity: .28; }
+    100% { transform: scale(1.22); opacity: 0; }
+  }
+  @keyframes sada-welcome-in {
+    from { transform: translateY(.65rem); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes sada-welcome-out {
+    0%, 85% { opacity: 1; visibility: visible; }
     100% { opacity: 0; visibility: hidden; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -141,8 +182,10 @@
     const welcome = document.getElementById('sada-welcome');
     welcome.hidden = false;
     const dismiss = () => { welcome.hidden = true; };
-    window.addEventListener('keydown', dismiss, { once: true });
-    window.setTimeout(dismiss, 1000);
+    welcome.addEventListener('animationend', (event) => {
+      if (event.target === welcome) dismiss();
+    });
+    window.setTimeout(dismiss, 5000);
   })();
 </script>
 <!-- Main Mobile Canvas Container -->
