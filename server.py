@@ -18,6 +18,7 @@ FILES = {
     "/manager.html": ("manager.html", "text/html"),
     "/employee.js": ("employee.js", "text/javascript"),
     "/report.js": ("report.js", "text/javascript"),
+    "/logo.png": ("logo.png", "image/png"),
 }
 
 
